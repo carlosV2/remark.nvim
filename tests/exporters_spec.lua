@@ -11,7 +11,7 @@ test("built in exporters are registered by default", function()
   h.reset()
   eq(
     require("remark.exporters").names(),
-    { "buffer", "clipboard", "github", "loclist", "quickfix" }
+    { "buffer", "clipboard", "github", "loclist", "opencode", "quickfix" }
   )
 end)
 
@@ -42,7 +42,7 @@ test("custom exporter gets a plain review", function()
   eq(c.mark, nil)
   eq(
     require("remark.exporters").names(),
-    { "buffer", "clipboard", "github", "loclist", "mine", "quickfix" }
+    { "buffer", "clipboard", "github", "loclist", "mine", "opencode", "quickfix" }
   )
 end)
 
@@ -52,7 +52,7 @@ test("unknown exporter", function()
   vim.cmd("RemarkExport gitlab")
   eq(
     h.notes[#h.notes].msg,
-    "remark: unknown exporter 'gitlab', available: buffer, clipboard, github, loclist, quickfix"
+    "remark: unknown exporter 'gitlab', available: buffer, clipboard, github, loclist, opencode, quickfix"
   )
   eq(h.notes[#h.notes].level, vim.log.levels.ERROR)
 end)

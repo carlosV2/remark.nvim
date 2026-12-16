@@ -15,26 +15,7 @@ local function one_of(name, value, allowed)
   end
 end
 
-function M.check()
-  vim.health.start("remark")
-  if vim.fn.has("nvim-0.12") == 1 then
-    vim.health.ok("Neovim >= 0.12")
-  else
-    vim.health.error("remark.nvim needs Neovim >= 0.12")
-  end
-
-  if vim.fn.has("clipboard") == 1 then
-    vim.health.ok("clipboard provider found")
-  else
-    vim.health.warn("no clipboard provider, :RemarkDone copies to the unnamed register instead", {
-      "see :h clipboard",
-    })
-  end
-
-  local options = require("remark.config").options
-  one_of("open", options.open, { "vsplit", "split", "tab", "current" })
-  one_of("github.mode", options.github.mode, { "copy", "run" })
-
+local function check_gh()
   vim.health.start("remark: GitHub export (optional)")
   if vim.fn.executable("gh") == 0 then
     vim.health.warn("gh isn't installed, :RemarkExport github needs it", {
@@ -57,6 +38,38 @@ function M.check()
     )
   else
     vim.health.ok("gh is logged in")
+  end
+end
+
+function M.check()
+  vim.health.start("remark")
+  if vim.fn.has("nvim-0.12") == 1 then
+    vim.health.ok("Neovim >= 0.12")
+  else
+    vim.health.error("remark.nvim needs Neovim >= 0.12")
+  end
+
+  if vim.fn.has("clipboard") == 1 then
+    vim.health.ok("clipboard provider found")
+  else
+    vim.health.warn("no clipboard provider, :RemarkDone copies to the unnamed register instead", {
+      "see :h clipboard",
+    })
+  end
+
+  local options = require("remark.config").options
+  one_of("open", options.open, { "vsplit", "split", "tab", "current" })
+  one_of("github.mode", options.github.mode, { "copy", "run" })
+
+  check_gh()
+
+  vim.health.start("remark: OpenCode export (optional)")
+  if vim.fn.executable("opencode") == 1 then
+    vim.health.ok("opencode is installed")
+  else
+    vim.health.warn("opencode isn't installed, :RemarkExport opencode needs it", {
+      "install it from https://opencode.ai",
+    })
   end
 end
 

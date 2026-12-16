@@ -11,11 +11,13 @@ Leave comments on code while you review it, then hand them all to your AI assist
 - **Comments follow your edits** - line numbers stay right as the code changes, and files are never modified
 - **One command to export** - `:RemarkDone` copies everything, w/ code snippets, ready to paste into Claude Code, Codex, OpenCode etc
 - **GitHub reviews** - `:RemarkExport github` turns your comments into a pending review on the PR
+- **Straight to OpenCode** - `:RemarkExport opencode` sends the review to the OpenCode session you pick
 
 ## Requirements
 
 - Neovim >= 0.12
 - Optional: [GitHub CLI](https://cli.github.com) for `:RemarkExport github`
+- Optional: [OpenCode](https://opencode.ai) for `:RemarkExport opencode`
 
 Works well with:
 - [diffbandit.nvim](https://github.com/CoreyKaylor/diffbandit.nvim) - Jetbrains style diffs, nice UI
@@ -112,7 +114,7 @@ Should we account for items that don't have a price?
 1. Open the changes in your diff plugin and jump to the source line
 2. `:RemarkComment` on anything you want changed
 3. `:RemarkDone` to copy the review
-4. Paste it into Claude Code, Codex, OpenCode etc and let it fix things
+4. Paste it into Claude Code, Codex, OpenCode etc and let it fix things. Using OpenCode? `:RemarkExport opencode` skips the copy-paste and sends it to the session you pick
 5. Your comments stick around, so check the fixes against them
 
 **Reviewing a PR**
@@ -133,7 +135,7 @@ Set `github = { mode = "run" }` to create the review directly instead of copying
 | `:RemarkEdit` / `:RemarkDelete` | Edit or delete the comment under the cursor, or pick one |
 | `:RemarkDone` | Copy the review to the clipboard |
 | `:RemarkView` | Open the review in a scratch buffer |
-| `:RemarkExport [name]` | Export w/ `clipboard`, `buffer`, `github`, `quickfix`, `loclist` or your own |
+| `:RemarkExport [name]` | Export w/ `clipboard`, `buffer`, `github`, `opencode`, `quickfix`, `loclist` or your own |
 | `:RemarkStart` / `:RemarkClear` | Start fresh or clear all comments, both ask first |
 
 Comments stick around after exporting, so you can keep going and export again.

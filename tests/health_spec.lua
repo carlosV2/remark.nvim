@@ -1,12 +1,15 @@
 local h = require("tests.helpers")
 local test, eq = h.test, h.eq
 
--- don't depend on gh or a clipboard wherever the tests run
-local gh_installed, clipboard = true, true
+-- don't depend on gh, opencode or a clipboard wherever the tests run
+local gh_installed, clipboard, opencode_installed = true, true, true
 local executable, has = vim.fn.executable, vim.fn.has
 vim.fn.executable = function(name)
   if name == "gh" then
     return gh_installed and 1 or 0
+  end
+  if name == "opencode" then
+    return opencode_installed and 1 or 0
   end
   return executable(name)
 end
@@ -55,6 +58,8 @@ test("all good", function()
     "start: remark: GitHub export (optional)",
     "ok: gh is installed",
     "ok: gh is logged in",
+    "start: remark: OpenCode export (optional)",
+    "ok: opencode is installed",
   })
 end)
 
@@ -77,7 +82,7 @@ test("missing gh warns and skips the auth check", function()
   h.reset()
   gh_installed, clipboard = false, true
   local r = check(1, "should not run")
-  eq(vim.list_slice(r, 6), {
+  eq(vim.list_slice(r, 6, 7), {
     "start: remark: GitHub export (optional)",
     "warn: gh isn't installed, :RemarkExport github needs it",
   })
@@ -87,7 +92,18 @@ test("gh not logged in warns w/ its output", function()
   h.reset()
   gh_installed, clipboard = true, true
   local r = check(1, "You are not logged into any GitHub hosts.")
-  eq(r[#r], "warn: gh auth status failed: You are not logged into any GitHub hosts.")
+  eq(r[8], "warn: gh auth status failed: You are not logged into any GitHub hosts.")
+end)
+
+test("missing opencode warns", function()
+  h.reset()
+  gh_installed, clipboard, opencode_installed = true, true, false
+  local r = check(0)
+  opencode_installed = true
+  eq(vim.list_slice(r, 9), {
+    "start: remark: OpenCode export (optional)",
+    "warn: opencode isn't installed, :RemarkExport opencode needs it",
+  })
 end)
 
 h.done()

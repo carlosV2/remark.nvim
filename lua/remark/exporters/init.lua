@@ -17,6 +17,9 @@ local registry = {
   github = function(review)
     return require("remark.exporters.github").export(review)
   end,
+  opencode = function(review)
+    return require("remark.exporters.opencode").export(review)
+  end,
 }
 
 function M.register(name, fn)

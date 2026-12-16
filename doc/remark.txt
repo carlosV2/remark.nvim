@@ -9,8 +9,9 @@ CONTENTS                                                     *remark-contents*
   4. Writing comments .................................. |remark-float|
   5. Exporters ......................................... |remark-exporters|
   6. GitHub ............................................ |remark-github|
-  7. Health ............................................ |remark-health|
-  8. Lua API ........................................... |remark-api|
+  7. OpenCode .......................................... |remark-opencode|
+  8. Health ............................................ |remark-health|
+  9. Lua API ........................................... |remark-api|
 
 ==============================================================================
 INTRO                                                           *remark-intro*
@@ -24,7 +25,8 @@ never modified. Line numbers follow your edits via extmarks. If you delete
 the lines a comment is on, it's exported as a file-level comment that notes
 which lines were deleted. Undo brings the lines back.
 
-Requires Neovim >= 0.12. No dependencies, the GitHub exporter needs `gh`.
+Requires Neovim >= 0.12. No dependencies, the GitHub exporter needs `gh` and
+the OpenCode exporter needs `opencode`.
 
 ==============================================================================
 SETUP                                                           *remark-setup*
@@ -120,9 +122,9 @@ found again if lines above it are added or removed before you resume it.
 EXPORTERS                                                   *remark-exporters*
 
 Built in: `clipboard` (|:RemarkDone|), `buffer` (|:RemarkView|), `github`
-(|remark-github|), `quickfix`, which fills the |quickfix| list w/ every
-remark and opens it, and `loclist`, which does the same in the window's
-|location-list| w/ just the current file's remarks.
+(|remark-github|), `opencode` (|remark-opencode|), `quickfix`, which fills
+the |quickfix| list w/ every remark and opens it, and `loclist`, which does
+the same in the window's |location-list| w/ just the current file's remarks.
 
 Add your own w/ |remark.register_exporter()|. An exporter is a function that
 receives the review: >lua
@@ -171,6 +173,20 @@ command reads the request from `stdpath("cache")/remark/github-<pr>.json`, so
 it works in any shell.
 
 ==============================================================================
+OPENCODE                                                     *remark-opencode*
+
+`:RemarkExport opencode` lists the OpenCode sessions of the project in the
+current directory, most recently updated first, and sends the review to the
+one you pick as a new message. The message is the same text |:RemarkDone|
+copies.
+
+The sessions are listed w/ |vim.ui.select()|. Sessions come from
+`opencode session list` and the review is sent w/
+`opencode run --session <id>`, which runs detached in the background, so you
+can watch it in the OpenCode TUI. You get a notification as soon as it's
+sent, remark doesn't wait for the agent to finish. Needs https://opencode.ai.
+
+==============================================================================
 HEALTH                                                         *remark-health*
 
 `:checkhealth remark` checks:
@@ -180,6 +196,8 @@ HEALTH                                                         *remark-health*
 - the `open` and `github.mode` options are valid
 - `gh` is installed and `gh auth status` passes, only needed for
   |remark-github| so these are warnings
+- `opencode` is installed, only needed for |remark-opencode| so it's a
+  warning
 
 ==============================================================================
 LUA API                                                           *remark-api*
