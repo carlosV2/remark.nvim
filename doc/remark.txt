@@ -63,8 +63,9 @@ COMMANDS                                                     *remark-commands*
 :RemarkStart                                                    *:RemarkStart*
     Start a new review. Asks before discarding existing comments.
 
-:RemarkClear                                                    *:RemarkClear*
-    Clear all comments and end the review. Asks first.
+:RemarkClear [--yes]                                            *:RemarkClear*
+    Clear all comments and end the review. Asks first, unless `--yes` is
+    given.
 
 :[range]RemarkComment[!]                                      *:RemarkComment*
     Comment on the current line, or on [range] / the visual selection.
@@ -202,6 +203,7 @@ remark.register_exporter({name}, {fn})            *remark.register_exporter()*
 <
     remark.start(), remark.clear(), remark.list(), remark.edit(),
     remark.delete(), remark.done() and remark.view() match the commands
-    above.
+    above. `remark.clear({ yes = true })` clears without asking, like
+    `:RemarkClear --yes`.
 
  vim:tw=78:ts=8:ft=help:norl:

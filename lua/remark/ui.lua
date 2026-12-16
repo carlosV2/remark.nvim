@@ -119,14 +119,19 @@ function M.start()
   end)
 end
 
-function M.clear()
+-- opts: { yes = true } clears without asking
+function M.clear(opts)
   if #session.all() == 0 then
     return notify("no remarks to clear")
   end
-  confirm_discard("clear the review", function()
+  local function clear()
     discard_all()
     notify("cleared remarks")
-  end)
+  end
+  if opts and opts.yes then
+    return clear()
+  end
+  confirm_discard("clear the review", clear)
 end
 
 function M.comments()

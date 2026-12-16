@@ -8,8 +8,9 @@ function M.start()
   require("remark.ui").start()
 end
 
-function M.clear()
-  require("remark.ui").clear()
+-- opts: { yes = true } clears without asking
+function M.clear(opts)
+  require("remark.ui").clear(opts)
 end
 
 -- opts: { line1, line2 } for lines, or { file = true } for the whole file

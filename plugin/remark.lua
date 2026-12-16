@@ -23,9 +23,21 @@ command("RemarkStart", function()
   require("remark").start()
 end)
 
-command("RemarkClear", function()
-  require("remark").clear()
-end)
+command("RemarkClear", function(args)
+  local arg = args.fargs[1]
+  if arg and arg ~= "--yes" then
+    return require("remark.ui").notify(
+      string.format("unknown argument '%s', expected --yes", arg),
+      vim.log.levels.ERROR
+    )
+  end
+  require("remark").clear({ yes = arg == "--yes" })
+end, {
+  nargs = "?",
+  complete = function()
+    return { "--yes" }
+  end,
+})
 
 command("RemarkComment", function(args)
   if args.bang then
