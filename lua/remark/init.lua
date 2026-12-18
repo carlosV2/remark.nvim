@@ -8,7 +8,7 @@ function M.start()
   require("remark.ui").start()
 end
 
--- opts: { yes = true } clears without asking
+-- opts: { force = true } clears without asking
 function M.clear(opts)
   require("remark.ui").clear(opts)
 end

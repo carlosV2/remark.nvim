@@ -134,7 +134,7 @@ Set `github = { mode = "run" }` to create the review directly instead of copying
 | `:RemarkDone` | Copy the review to the clipboard |
 | `:RemarkView` | Open the review in a scratch buffer |
 | `:RemarkExport [name]` | Export w/ `clipboard`, `buffer`, `github`, `quickfix`, `loclist` or your own |
-| `:RemarkStart` / `:RemarkClear` | Start fresh or clear all comments, both ask first (`:RemarkClear --yes` doesn't) |
+| `:RemarkStart` / `:RemarkClear` | Start fresh or clear all comments, both ask first (`:RemarkClear!` doesn't) |
 
 Comments stick around after exporting, so you can keep going and export again.
 

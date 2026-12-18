@@ -119,7 +119,7 @@ function M.start()
   end)
 end
 
--- opts: { yes = true } clears without asking
+-- opts: { force = true } clears without asking
 function M.clear(opts)
   if #session.all() == 0 then
     return notify("no remarks to clear")
@@ -128,7 +128,7 @@ function M.clear(opts)
     discard_all()
     notify("cleared remarks")
   end
-  if opts and opts.yes then
+  if opts and opts.force then
     return clear()
   end
   confirm_discard("clear the review", clear)
